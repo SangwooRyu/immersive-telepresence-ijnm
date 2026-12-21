@@ -1,0 +1,5 @@
+use_105_lmks: false
+lmk_model: mediapipe
+mp_model_path: models/face_landmarker_v2_with_blendshapes.task
+static_landmark_embedding_path_mp: models/flame_data/mediapipe_landmark_embedding.npz
+warmup_iterations: 5

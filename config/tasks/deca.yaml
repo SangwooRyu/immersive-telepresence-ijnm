@@ -1,0 +1,3 @@
+use_tex: false
+rasterizer_type: pytorch3d
+extract_tex: true

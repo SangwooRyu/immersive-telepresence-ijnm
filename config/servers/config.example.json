@@ -1,0 +1,46 @@
+{
+  "experiment_id": "example-exp",
+  "repo_root": "/path/to/volumetric/thesis",
+  "ssh_user": "user",
+  "session": {
+    "host": "edge.example.com",
+    "conda_env": "vv-sim",
+    "control_port": 50051,
+    "session_port": 50052,
+    "dashboard_port": 8080
+  },
+  "edge": {
+    "host": "edge.example.com",
+    "conda_env": "vv-sim",
+    "data_port": 50053,
+    "network_interface": "",
+    "offload_workers": 4,
+    "rpc_workers": 16
+  },
+  "clients": [
+    {
+      "client_id": "client-0",
+      "host": "client-0.example.com",
+      "conda_env": "vv-profile",
+      "avatar_id": "avatar-0",
+      "network_interface": "",
+      "data_root": "/path/to/dataset"
+    },
+    {
+      "client_id": "client-1",
+      "host": "client-1.example.com",
+      "conda_env": "vv-profile",
+      "avatar_id": "avatar-1",
+      "network_interface": "",
+      "data_root": "/path/to/dataset"
+    },
+    {
+      "client_id": "client-2",
+      "host": "client-2.example.com",
+      "conda_env": "vv-profile",
+      "avatar_id": "avatar-2",
+      "network_interface": "",
+      "data_root": "/path/to/dataset"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package emulation.communication;
+
+// A transport-neutral message envelope for the client-edge stream.
+//
+// metadata_json contains the JSON-compatible StreamMessage fields. Binary
+// payload values live in binary_fields so images and arrays never need to be
+// base64 encoded into metadata. JSON is kept as bytes rather than a Struct so
+// integer metadata retains its original type.
+message StreamEnvelope {
+  bytes metadata_json = 1;
+  repeated BinaryField binary_fields = 2;
+}
+
+message BinaryField {
+  // JSON Pointer identifying the value's location in metadata.
+  string path = 1;
+  bytes data = 2;
+  string encoding = 3;
+  string dtype = 4;
+  repeated int64 shape = 5;
+}
+
+service EdgeControlService {
+  rpc InitializeSession(StreamEnvelope) returns (StreamEnvelope);
+  rpc EndSession(StreamEnvelope) returns (StreamEnvelope);
+  rpc GetStatus(StreamEnvelope) returns (StreamEnvelope);
+  rpc RegisterReady(StreamEnvelope) returns (StreamEnvelope);
+  rpc WaitForStart(StreamEnvelope) returns (StreamEnvelope);
+}
+
+service EdgeSessionService {
+  rpc MotionStream(stream StreamEnvelope) returns (stream StreamEnvelope);
+  rpc AvatarStream(stream StreamEnvelope) returns (stream StreamEnvelope);
+}
+
+service EdgeDataService {
+  rpc OffloadStream(stream StreamEnvelope) returns (stream StreamEnvelope);
+  rpc DataControl(StreamEnvelope) returns (StreamEnvelope);
+}

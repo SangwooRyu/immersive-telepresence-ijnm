@@ -1,0 +1,145 @@
+# Settings currently used by the new emulation implementation.
+seed: 2026
+runtime:
+  session_duration_sec: 100
+  use_dashboard: true
+  edge_policy:
+    mode: dqn-test # all-local, all-edge, self-edge, peer-edge, pers-edge, mixed-N, rule, fixed, dqn-train, dqn-test
+    model_path: "<DQN model path>"
+    threshold_path: "<Rule-based model path>" # Only work at 'rule' mode
+    fixed_action: 13 # Only work at 'fixed' mode. 13 is all keep
+  self_stream_fps: 30
+  avatar_sync_interval_sec: 10
+  output_root: runs/emulation
+  use_breakdown: false
+  resource_log_interval_sec: 5
+  debug: false
+  debug_output_root: tmp/emulation_debug
+  edge_preload: # self, peer, personalization
+    - self
+    - peer
+
+network:
+  bandwidth_emulation_enabled: true # This option works in emulation
+  trace_dir: models/bandwidth_traces
+  trace_scale_factor: 10.0
+  max_bandwidth_mbps: 1000
+  noise_std: 0.0
+
+dqn:
+  double_q: false # false: DQN, true: Double DQN
+  use_mask: true
+  use_change_replay: false
+  change_sample_ratio: 0.25
+  observation_window_size: 5
+  ref_value: # For normalization
+    client_count: 5
+    network_mbps: 1000
+    fps: 30
+    latency_ms: 1000
+    psnr: 40
+    ram_mb: 65536
+    vram_mb: 16384
+  device_simul: cuda
+  device_emul: cpu
+  hyperparameters:
+    learning_rate: 0.0003
+    buffer_size: 10000
+    learning_starts: 32
+    batch_size: 32
+    gamma: 0.99
+    target_update_interval: 100
+    exploration_fraction: 0.4
+    exploration_initial_eps: 1.0
+    exploration_final_eps: 0.05
+    estimated_total_decisions: 100000
+    gradient_steps: 1
+    train_interval_transitions: 1
+  reward:
+    max_latency_ms: 1000
+    target_latency_ms: 0
+    w_received_qoe: 1
+    w_provided_qoe: 0.3
+    w_fps: 1.0
+    w_psnr: 2.0
+    w_latency: 1.0
+    w_resource_violation: 1.0
+
+rule:
+  train_seed: 2050
+  optimization:
+    n_trials: 100
+    episodes_per_trial: 5
+    search_space: # All thresholds use normalized observation units.
+      edge_gpu_high: [0.5, 1.0]
+      edge_vram_high: [0.5, 1.0]
+      client_gpu_high: [0.5, 1.0]
+      client_vram_high: [0.5, 1.0]
+      fps_low: [0.1, 1.0]
+      latency_high: [0.05, 1.0]
+
+placement:
+  request:
+    periodic: true
+    interval_sec: 3
+    on_performance_drop:
+      enabled: false
+      thres_fps_drop_ratio: 0.5
+      thres_latency_delta_ms: 1000
+      thres_network_delta_ratio: 0.5
+      thres_psnr_drop_db: 5
+      thres_resource_delta_percent: 30
+  cooldown_sec: 5
+
+telemetry:
+  client_telemetry_interval_sec: 1
+  edge_telemetry_window_size: 5
+
+pipelines:
+  self:
+    tasks:
+      - landmark
+      - motion
+  peer:
+    tasks:
+      - rendering
+  personalization:
+    tasks:
+      - personalization
+
+queues:
+  maxsize: 1
+  result_maxsize: 0
+  result_poll_interval_sec: 0.005
+
+simulation:
+  train_episodes: 1000
+  validation:
+    use_validation: true
+    every_n_episode: 50 # Save checkpoints every N episodes, and run validation at the end of the training
+    num_trace: 30 # Distinct traces: 3 clients x 10 validation episodes
+    num_clients: 3 # Fixed client count during validation
+  episode_length: 3000 # 1 episode = 3000 timesteps
+  timestep_ms: 33.333333 # 30 fps in ms, so 1 episode = 100 seconds
+  max_num_clients: 3
+  edge_result_time_multiplier: 2.0 # >= 1; 1 disables extra edge render-result stream hold
+  dashboard:
+    enable: true
+    host: 0.0.0.0
+    port: 9000
+    keep_alive_after_simulation: true
+  output_root: runs/simulation
+  profile:
+    root: simulation/profiles
+    node_specs: simulation/profiles/node_specs.json
+    contention:
+      enabled: true
+      task_count_coeff: 0.5
+      max_multiplier: 5
+  qoe:
+    enabled: true # false fixes avatar quality at iteration 0
+    model_root: simulation/profiles/qoe
+    client_mapping: random
+    fit_type: frac
+    smoothing_window: 21
+    metric: psnr

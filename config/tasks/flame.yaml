@@ -1,0 +1,11 @@
+flame_model_path: models/flame_data/generic_model.pkl
+static_landmark_embedding_path: models/flame_data/flame_static_embedding.pkl
+dynamic_landmark_embedding_path: models/flame_data/flame_dynamic_embedding.npy
+flame_mask_path: models/flame_data/FLAME_masks/FLAME_masks.pkl
+flame_mesh_path: models/flame_data/FlameMesh.obj
+shape_params: 100
+expression_params: 50
+batch_size: 1
+use_face_contour: true
+use_3D_translation: true
+uv_size: 128

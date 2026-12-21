@@ -1,0 +1,65 @@
+{
+  "defaults": {
+    "remote_user": "your-ssh-user",
+    "remote_path": "/absolute/path/to/profiling/result/on/remote"
+  },
+  "nodes": {
+    "1": {
+      "role": "client",
+      "ip": "192.0.2.11",
+      "cpu": {
+        "model": "Xeon Silver 4114 @ 2.20GHz",
+        "physical_cores": 10,
+        "logical_cores": 20,
+        "max_percent": 2000.0
+      },
+      "ram_mb": 65536.0,
+      "network": {
+        "edge_one_way_delay_ms": 1.0
+      },
+      "gpu": {
+        "model": "Quadro P5000",
+        "count": 1,
+        "vram_mb": 16384.0
+      }
+    },
+    "2": {
+      "role": "client",
+      "ip": "192.0.2.12",
+      "cpu": {
+        "model": "Xeon Silver 4215R @ 3.20GHz",
+        "physical_cores": 8,
+        "logical_cores": 16,
+        "max_percent": 1600.0
+      },
+      "ram_mb": 65536.0,
+      "network": {
+        "edge_one_way_delay_ms": 1.0
+      },
+      "gpu": {
+        "model": "Quadro RTX 5000",
+        "count": 2,
+        "vram_mb": 32768.0
+      }
+    },
+    "3": {
+      "role": "client",
+      "ip": "192.0.2.13",
+      "cpu": {
+        "model": "i7 7700K",
+        "physical_cores": 4,
+        "logical_cores": 8,
+        "max_percent": 800.0
+      },
+      "ram_mb": 6144.0,
+      "network": {
+        "edge_one_way_delay_ms": 1.0
+      },
+      "gpu": {
+        "model": "GTX1060",
+        "count": 1,
+        "vram_mb": 6144.0
+      }
+    }
+  }
+}

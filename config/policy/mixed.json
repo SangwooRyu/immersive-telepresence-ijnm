@@ -1,0 +1,6 @@
+{
+  "mixed-1": ["all-local", "all-edge", "self-edge"],
+  "mixed-2": ["self-edge", "peer-edge", "pers-edge"],
+  "mixed-3": ["peer-edge", "pers-edge", "all-local"],
+  "mixed-4": ["pers-edge", "self-edge", "all-edge"]
+}

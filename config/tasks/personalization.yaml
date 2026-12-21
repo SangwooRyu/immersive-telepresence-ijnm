@@ -1,0 +1,10 @@
+shs_lr: 0.0025
+scaling_lr: 0.005
+rotation_lr: 0.001
+opacity_lr: 0.05
+deform_lr: 0.0001
+matting_variant: mobilenetv3
+matting_ckpt_path: models/rvm
+window_size: 1
+iterations_per_update: 1
+warmup_iterations: 5

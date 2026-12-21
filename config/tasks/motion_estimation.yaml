@@ -1,0 +1,2 @@
+use_camera_check: false
+warmup_iterations: 5
